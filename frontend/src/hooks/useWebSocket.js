@@ -56,8 +56,17 @@ export default function useWebSocket(sessionId, callbacks = {}) {
     closeExisting()
     clearTimers()
 
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
-    const url = `${protocol}//${window.location.host}/ws/${sessionId}`
+    const apiBase = import.meta.env.VITE_API_BASE || ''
+    let url
+    if (apiBase.startsWith('http://') || apiBase.startsWith('https://')) {
+      // Full URL (e.g. Render) — convert http(s) → ws(s)
+      const wsBase = apiBase.replace(/^http/, 'ws').replace(/\/$/, '')
+      url = `${wsBase}/ws/${sessionId}`
+    } else {
+      // Relative path or empty — proxy via current host (local Vite dev)
+      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+      url = `${protocol}//${window.location.host}/ws/${sessionId}`
+    }
 
     let ws
     try {
