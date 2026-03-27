@@ -1,0 +1,38 @@
+services:
+  # ── Backend (FastAPI) ──────────────────────────────────────────────────────
+  - type: web
+    name: sales-doseki-kun-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false          # Render ダッシュボードで手動設定
+      - key: RTMS_INGEST_TOKEN
+        sync: false          # Render ダッシュボードで手動設定
+      - key: SESSION_TTL_MINUTES
+        value: "30"
+      - key: WS_HISTORY_LIMIT
+        value: "50"
+
+  # ── RTMS Relay (Node.js) ──────────────────────────────────────────────────
+  - type: web
+    name: sales-doseki-kun-rtms-relay
+    env: node
+    rootDir: rtms-relay
+    buildCommand: npm install
+    startCommand: node server.mjs
+    envVars:
+      - key: HOST
+        value: "0.0.0.0"
+      - key: BACKEND_BASE_URL
+        sync: false          # Render ダッシュボードでバックエンドの URL を設定
+      - key: RTMS_INGEST_TOKEN
+        sync: false          # バックエンドと同じ値を設定
+      - key: RTMS_FORWARD_PARTIALS
+        value: "false"
+      - key: RTMS_SALESPERSON_NAMES
+        value: ""
+      - key: RTMS_CUSTOMER_NAMES
+        value: ""
