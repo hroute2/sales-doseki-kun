@@ -18,11 +18,10 @@ services:
 
   - type: web
     name: sales-doseki-kun-rtms-relay
-    env: node
+    env: docker
     plan: free
     rootDir: rtms-relay
-    buildCommand: npm install
-    startCommand: node server.mjs
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: HOST
         value: "0.0.0.0"
