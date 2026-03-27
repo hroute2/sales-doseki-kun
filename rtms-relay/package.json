@@ -1,0 +1,16 @@
+{
+  "name": "rtms-relay",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check server.mjs"
+  },
+  "dependencies": {
+    "@zoom/rtms": "latest",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
